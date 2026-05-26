@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Grooming Salon – Profesionalna njega vašeg psa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --sage:  #777471;
+      --sand:  #967462;
+      --brown: #705546;
+      --dark:  #373935;
+      --bg:    #EDEBE7;
+      --light: #F5F3F0;
+      --r:     14px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(237,235,231,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(112,85,70,0.15);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(55,57,53,0.1); }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo img { height: 40px; width: 40px; border-radius: 50%; object-fit: contain; }
+    .nav-logo-text .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--brown); line-height: 1.1;
+    }
+    .nav-logo-text .sub {
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage);
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500; color: var(--sage);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+
+    .nav-btn {
+      background: var(--brown); color: #fff; border: none;
+      border-radius: 50px; padding: 0.55rem 1.4rem;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--dark); transform: scale(1.03); }
+
+    .ham-btn {
+      display: none; background: none; border: none; cursor: pointer;
+      color: var(--dark); font-size: 1.25rem; padding: 0.3rem;
+    }
+
+    /* mobile menu */
+    .mob-menu {
+      display: none;
+      border-top: 1px solid rgba(112,85,70,0.12);
+      background: rgba(245,243,240,0.98);
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+    .mob-menu.open { display: block; }
+    .mob-menu a {
+      display: block; padding: 0.75rem 0;
+      font-size: 0.93rem; font-weight: 500; color: var(--dark);
+      text-decoration: none; border-bottom: 1px solid rgba(112,85,70,0.1);
+    }
+    .mob-menu-btn {
+      display: block; width: 100%; margin-top: 1rem;
+      background: var(--brown); color: #fff; border: none;
+      border-radius: 50px; padding: 0.85rem; font-size: 0.93rem;
+      font-weight: 600; cursor: pointer; font-family: inherit;
+      text-align: center;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: block;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--sand); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; color: var(--dark); line-height: 1.15;
+    }
+    .section-title em { font-style: normal; color: var(--sand); }
+    .section-sub {
+      font-size: 0.96rem; color: var(--sage); line-height: 1.8;
+      max-width: 480px;
+    }
+
+    /* ── BLOBS ── */
+    .blob-a { border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%; }
+    .blob-b { border-radius: 58% 42% 35% 65% / 55% 62% 38% 45%; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--brown); color: #fff; border: none;
+      border-radius: 50px; padding: 0.9rem 2rem;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 22px rgba(112,85,70,0.32);
+    }
+    .btn-primary:hover { background: var(--dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: transparent; color: var(--brown);
+      border: 1.5px solid var(--sand); border-radius: 50px;
+      padding: 0.9rem 2rem; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-decoration: none;
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .btn-outline:hover { border-color: var(--brown); transform: translateY(-2px); }
+
+    .btn-group {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: #fff; border-radius: 20px;
+      border: 1px solid rgba(112,85,70,0.12);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(55,57,53,0.13); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: var(--bg);
+      padding-top: 5rem;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-text { text-align: left; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #fff; border-radius: 50px;
+      padding: 0.5rem 1.1rem; box-shadow: 0 4px 18px rgba(55,57,53,0.1);
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge .stars-row { display: flex; gap: 2px; }
+    .hero-badge .star { color: #C8973A; font-size: 0.8rem; }
+    .hero-h1 {
+      font-size: clamp(3rem, 5.5vw, 4.8rem);
+      font-weight: 700; line-height: 1.1; color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+    .hero-h1 em { font-style: normal; color: var(--sand); }
+    .hero-p { font-size: 1rem; color: var(--sage); line-height: 1.8; margin-bottom: 1.2rem; max-width: 440px; }
+    .fomo-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(150,116,98,0.12); border-radius: 10px;
+      padding: 0.55rem 0.9rem; margin-bottom: 2rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--brown);
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      padding-top: 2rem; margin-top: 2rem;
+      border-top: 1px solid rgba(112,85,70,0.18);
+    }
+    .stat strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--dark); }
+    .stat span { font-size: 0.78rem; color: var(--sage); }
+
+    .hero-visual { position: relative; }
+    .hero-blob {
+      overflow: hidden; background: var(--sand);
+      aspect-ratio: 4/5; width: 100%; max-width: 420px;
+    }
+    .hero-blob img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── BENEFITS ── */
+    #o-nama { background: var(--light); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1.4rem;
+      margin-bottom: 5rem;
+    }
+    .benefit-card { padding: 1.8rem 1.6rem; }
+    .benefit-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(150,116,98,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.1rem;
+    }
+    .benefit-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.45rem; }
+    .benefit-card p { font-size: 0.84rem; color: var(--sage); line-height: 1.7; }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-blob { position: relative; }
+    .about-blob-img {
+      overflow: hidden; background: var(--sand); height: 480px; max-width: 420px;
+    }
+    .about-blob-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-exp {
+      position: absolute; bottom: 24px; right: -10px;
+      background: #fff; border-radius: 16px; padding: 1.1rem 1.4rem;
+      box-shadow: 0 12px 36px rgba(55,57,53,0.13);
+    }
+    .about-exp .num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--sand); }
+    .about-exp .lbl { font-size: 0.72rem; color: var(--sage); line-height: 1.5; margin-top: 0.1rem; }
+    .about-content { text-align: left; }
+    .about-content .section-sub { max-width: 100%; margin-bottom: 1.8rem; }
+    .check-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .check-item { display: flex; align-items: center; gap: 0.6rem; }
+    .check-dot {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #fff; font-size: 0.6rem;
+    }
+    .check-item span { font-size: 0.88rem; font-weight: 500; color: var(--dark); }
+
+    /* ── GALLERY SLIDER ── */
+    #galerija { background: var(--bg); }
+    .gal-slider-wrap { position: relative; }
+    .gal-track-outer {
+      overflow: hidden;
+      border-radius: 22px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .gal-track {
+      display: flex;
+      gap: 1rem;
+      transition: transform .45s cubic-bezier(.4,0,.2,1);
+    }
+    .gal-slide {
+      flex: 0 0 calc(50% - .5rem);
+      aspect-ratio: 1/1;
+      max-height: 300px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .gal-slide img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .5s;
+    }
+    .gal-slide:hover img { transform: scale(1.04); }
+
+    .gal-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin-top: 1.8rem;
+    }
+    .gal-arrow {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1.5px solid rgba(112,85,70,0.28);
+      background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--brown);
+      transition: background .2s, border-color .2s, transform .15s;
+      box-shadow: 0 4px 14px rgba(55,57,53,0.08);
+    }
+    .gal-arrow:hover { background: var(--brown); color: #fff; border-color: var(--brown); transform: scale(1.07); }
+    .gal-arrow:disabled { opacity: .35; cursor: default; transform: none; }
+
+    .gal-dots {
+      display: flex; gap: 6px;
+    }
+    .gal-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(112,85,70,0.25); border: none; cursor: pointer;
+      transition: background .2s, transform .2s; padding: 0;
+    }
+    .gal-dot.active { background: var(--brown); transform: scale(1.3); }
+
+    /* ── REVIEWS (animated scroll) ── */
+    #recenzije { background: var(--light); }
+
+    @keyframes revScroll {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+
+    .rev-rating-badge {
+      display: inline-flex; align-items: center; gap: 1.4rem;
+      background: #fff; border-radius: 20px;
+      padding: 1.1rem 2rem; box-shadow: 0 8px 30px rgba(55,57,53,0.09);
+      margin-top: 2rem;
+    }
+    .rev-rating-big { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: var(--dark); line-height: 1; }
+    .rev-stars-sm { display: flex; gap: 2px; margin-bottom: 0.2rem; }
+    .rev-stars-sm .star { color: #C8973A; font-size: 0.85rem; }
+    .rev-g-label { font-size: 0.8rem; color: var(--sage); }
+    .rev-g-icon { display: flex; align-items: center; gap: 0.45rem; padding-left: 1.2rem; border-left: 1px solid rgba(112,85,70,0.18); }
+    .rev-g-icon .gi { width: 28px; height: 28px; background: #4285F4; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .rev-columns-wrap {
+      display: flex; justify-content: center; gap: 1.4rem;
+      max-height: 680px; overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+      margin-top: 3rem;
+    }
+    .rev-col { flex: 0 0 300px; }
+    .rev-col-2 { display: none; }
+    .rev-col-3 { display: none; }
+    @media (min-width: 768px)  { .rev-col-2 { display: block; } }
+    @media (min-width: 1100px) { .rev-col-3 { display: block; } }
+
+    .rev-col-inner {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      animation: revScroll 16s linear infinite;
+    }
+    .rev-col-inner.s2 { animation-duration: 20s; }
+    .rev-col-inner.s3 { animation-duration: 18s; }
+
+    .rev-card {
+      background: #fff;
+      border: 1px solid rgba(112,85,70,0.15);
+      border-top: 3px solid var(--sage);
+      border-radius: var(--r); padding: 1.4rem 1.5rem;
+    }
+    .rev-card.accent-sand  { border-top-color: var(--sand); }
+    .rev-card.accent-brown { border-top-color: var(--brown); }
+
+    .rev-stars-row { display: flex; gap: 2px; margin-bottom: 0.75rem; }
+    .rev-stars-row .star { color: #C8973A; font-size: 0.82rem; }
+    .rev-text { font-size: 0.85rem; color: var(--sage); line-height: 1.75; margin-bottom: 1rem; }
+    .rev-author { border-top: 1px solid rgba(112,85,70,0.1); padding-top: 0.75rem; display: flex; align-items: center; gap: 0.7rem; }
+    .rev-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .rev-name { font-size: 0.84rem; font-weight: 700; color: var(--dark); }
+    .rev-date { font-size: 0.72rem; color: var(--sage); }
+
+    /* ── CJENIK ── */
+    #usluge { background: var(--bg); }
+    .price-tabs {
+      display: flex; gap: 4px; margin-bottom: 2.5rem;
+      background: var(--light); padding: 4px; border-radius: 50px;
+      width: fit-content; margin-left: auto; margin-right: auto;
+      border: 1px solid rgba(112,85,70,0.18);
+    }
+    .ptab {
+      padding: 0.6rem 1.6rem; border-radius: 50px; border: none;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; color: var(--sage); background: transparent;
+      transition: background .2s, color .2s;
+    }
+    .ptab.active { background: var(--brown); color: #fff; }
+
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1.2rem; }
+    .price-panel { display: none; }
+    .price-panel.show { display: block; }
+
+    .price-card { border-radius: 18px; overflow: hidden; border: 1px solid rgba(112,85,70,0.12); background: #fff; transition: transform .3s, box-shadow .3s; }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(55,57,53,0.12); }
+    .price-card-hd { padding: 0.95rem 1.3rem; }
+    .price-card-hd h4 { font-size: 0.9rem; font-weight: 700; color: #fff; }
+    .price-card-hd .wt { font-size: 0.72rem; color: rgba(255,255,255,0.78); margin-top: 2px; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.65rem 1.3rem; border-bottom: 1px solid rgba(112,85,70,0.08);
+      font-size: 0.85rem;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row .lbl { color: var(--sage); }
+    .price-row .val { font-weight: 800; color: var(--brown); }
+    .price-notes {
+      margin-top: 1.8rem; background: var(--light);
+      border-radius: var(--r); padding: 1.1rem 1.5rem;
+      border: 1px solid rgba(112,85,70,0.14); border-left: 4px solid var(--sand);
+      display: flex; flex-wrap: wrap; gap: 1rem 3rem;
+    }
+    .price-notes p { font-size: 0.84rem; font-weight: 600; color: var(--dark); }
+
+    /* ── KONTAKT ── */
+    #kontakt { background: var(--light); }
+    .kontakt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .info-card { background: #fff; border-radius: 22px; padding: 2rem; border: 1px solid rgba(112,85,70,0.12); }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid rgba(112,85,70,0.09); }
+    .info-item:last-of-type { border-bottom: none; }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(150,116,98,0.12);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+    .info-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
+    .info-item p, .info-item a { font-size: 0.85rem; color: var(--sage); line-height: 1.65; text-decoration: none; }
+    .info-item a { color: var(--sand); font-weight: 600; }
+
+    .kontakt-right { display: flex; flex-direction: column; gap: 1.5rem; }
+    .cta-block {
+      background: var(--brown); border-radius: 22px; padding: 2.5rem;
+      text-align: center; color: #fff;
+    }
+    .cta-block h3 { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 700; margin-bottom: 0.7rem; }
+    .cta-block p { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 1.8rem; }
+    .btn-white {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #fff; color: var(--brown); border: none; border-radius: 50px;
+      padding: 0.9rem 2rem; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: background .2s, transform .15s;
+    }
+    .btn-white:hover { background: var(--bg); transform: translateY(-1px); }
+
+    .social-block {
+      background: #fff; border-radius: 18px; padding: 1.4rem 1.8rem;
+      border: 1px solid rgba(112,85,70,0.12);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .social-block span { font-size: 0.88rem; font-weight: 600; color: var(--dark); }
+    .social-icons { display: flex; gap: 0.7rem; }
+    .soc-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.9rem; text-decoration: none;
+      transition: transform .2s, opacity .2s;
+    }
+    .soc-btn:hover { transform: scale(1.12); opacity: .9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.4);
+      padding: 2.8rem 1.5rem 1.8rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      padding-bottom: 1.8rem; margin-bottom: 1.4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #fff; }
+    .footer-logo span { color: var(--sand); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.6rem; list-style: none; }
+    .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 0.74rem; color: rgba(255,255,255,0.22); }
+    .footer-copy a { color: rgba(255,255,255,0.32); text-decoration: none; }
+
+    /* ── MODAL ── */
+    #modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(55,57,53,0.72);
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    #mbox {
+      width: 100%; max-width: 520px; background: #fff;
+      border-radius: 28px; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(55,57,53,0.32);
+      max-height: 90vh; overflow-y: auto;
+      transition: transform .28s cubic-bezier(.34,1.3,.64,1), opacity .28s;
+    }
+    .modal-hd { background: var(--brown); padding: 1.8rem 2rem; position: relative; }
+    .modal-hd h3 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .modal-hd p { font-size: 0.82rem; color: rgba(255,255,255,0.68); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+      color: #fff; cursor: pointer; font-size: 0.95rem; transition: background .2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.25); }
+    .modal-body { padding: 1.8rem 2rem; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    .f-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .f-group label { font-size: 0.73rem; font-weight: 600; color: var(--sage); }
+    .f-input {
+      width: 100%; background: var(--light);
+      border: 1.5px solid rgba(112,85,70,0.22); border-radius: 10px;
+      padding: 0.7rem 1rem; font-size: 0.9rem; color: var(--dark);
+      font-family: inherit; outline: none; transition: border-color .2s;
+    }
+    .f-input:focus { border-color: var(--sand); }
+    .f-input::placeholder { color: rgba(119,116,113,0.5); }
+
+    .send-opts { display: none; margin-bottom: 1rem; }
+    .send-opts p { font-size: 0.84rem; font-weight: 700; text-align: center; color: var(--dark); margin-bottom: 0.75rem; }
+    .send-row { display: flex; gap: 0.75rem; }
+    .send-link {
+      flex: 1; border-radius: 50px; padding: 0.8rem;
+      font-size: 0.88rem; font-weight: 700; text-align: center;
+      text-decoration: none; display: flex; align-items: center;
+      justify-content: center; gap: 0.4rem; transition: transform .15s, opacity .2s;
+      color: #fff;
+    }
+    .send-link:hover { transform: translateY(-1px); opacity: .92; }
+    .s-wa   { background: #25D366; }
+    .s-mail { background: var(--brown); }
+    .send-back {
+      width: 100%; margin-top: 0.5rem; background: none; border: none;
+      color: var(--sage); font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; padding: 0.5rem; font-family: inherit;
+      border-radius: 8px; transition: background .2s;
+    }
+    .send-back:hover { background: rgba(119,116,113,0.1); }
+
+    #m-success { display: none; padding: 3rem 2rem; text-align: center; }
+    #m-success .tick {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: rgba(150,116,98,0.13); font-size: 2.2rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.3rem;
+    }
+    #m-success h3 { font-size: 1.8rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    #m-success p  { font-size: 0.88rem; color: var(--sage); line-height: 1.75; max-width: 300px; margin: 0 auto 1.8rem; }
+
+    @keyframes popIn  { 0%{transform:scale(0) rotate(-12deg);opacity:0;} 70%{transform:scale(1.12) rotate(2deg);} 100%{transform:scale(1) rotate(0);opacity:1;} }
+    @keyframes shake  { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);} 40%{transform:translateX(8px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
+    @keyframes floatBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-9px);} }
+    .pop { animation: popIn .55s cubic-bezier(.34,1.56,.64,1) forwards; }
+    .bob { animation: floatBob 3.8s ease-in-out infinite; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid    { grid-template-columns: 1fr; }
+      .about-blob    { display: none; }
+      .hero-grid     { grid-template-columns: 1fr; }
+      .hero-visual   { display: none; }
+      .hero-text     { text-align: center; }
+      .hero-p        { margin-left: auto; margin-right: auto; }
+      .hero-stats    { justify-content: center; }
+      .gal-grid      { grid-template-columns: repeat(2,1fr); }
+      .kontakt-grid  { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .ham-btn    { display: block; }
+      .nav-links  { display: none; }
+      .nav-btn    { display: none; }
+      .benefits-grid  { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .f-row { grid-template-columns: 1fr; }
+      .rev-rating-badge { flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+    }
+    @media (max-width: 480px) {
+      .gal-grid { grid-template-columns: 1fr 1fr; }
+      .price-tabs { flex-direction: column; border-radius: 14px; }
+      .ptab { border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="images/logo.png" alt="Amigo logo" onerror="this.style.display='none'" />
+      <div class="nav-logo-text">
+        <div class="name">Amigo</div>
+        <div class="sub">Grooming Salon</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#o-nama">O nama</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+      <li><a href="#recenzije">Recenzije</a></li>
+      <li><a href="#usluge">Cjenik</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+
+    <button class="nav-btn" onclick="openModal()">
+      <i class="fa fa-calendar-check" style="margin-right:.35rem;font-size:.8rem;"></i>Rezerviraj
+    </button>
+    <button class="ham-btn" onclick="toggleMM()" id="ham">
+      <i class="fa fa-bars" id="ham-ico"></i>
+    </button>
+  </div>
+
+  <div class="mob-menu" id="mmenu">
+    <a href="#o-nama"     onclick="closeMM()">O nama</a>
+    <a href="#galerija"   onclick="closeMM()">Galerija</a>
+    <a href="#recenzije"  onclick="closeMM()">Recenzije</a>
+    <a href="#usluge"     onclick="closeMM()">Cjenik</a>
+    <a href="#kontakt"    onclick="closeMM()">Kontakt</a>
+    <button class="mob-menu-btn" onclick="openModal();closeMM()">
+      <i class="fa fa-calendar-check" style="margin-right:.4rem;"></i>Rezerviraj termin
+    </button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-text">
+        <div class="hero-badge bob">
+          <div class="stars-row">
+            <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
+            <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
+            <i class="fa-solid fa-star star"></i>
+          </div>
+          <span style="font-size:.85rem;font-weight:700;color:var(--dark);">5.0</span>
+          <span style="font-size:.78rem;color:var(--sage);">na Google-u · 50+ recenzija</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Vaš pas<br>zaslužuje<br><em>savršenu</em><br>njegu.
+        </h1>
+
+        <p class="hero-p">
+          U Amigo salonu svaki ljubimac odlazi čišći, sretniji i ljepši. Jer prosječan rezultat – jednostavno nije opcija.
+        </p>
+
+        <div class="fomo-tag">
+          <i class="fa-solid fa-clock-rotate-left" style="font-size:.8rem;"></i>
+          Termini za ovaj tjedan se brzo popunjavaju – osiguraj svoje.
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-primary" onclick="openModal()">
+            <i class="fa fa-calendar-check"></i> Rezerviraj termin
+          </button>
+          <a href="#usluge" class="btn-outline">
+            Pogledaj cjenik <i class="fa fa-arrow-right" style="font-size:.8rem;"></i>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>2.000+</strong>
+            <span>Sretnih ljubimaca</span>
+          </div>
+          <div class="stat">
+            <strong>5 ★</strong>
+            <span>Prosječna ocjena</span>
+          </div>
+          <div class="stat">
+            <strong>5+</strong>
+            <span>Godina iskustva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob blob-a">
+          <img src="images/pas6.jpeg" alt="Uređen pas"
+            onerror="this.src='https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80'" />
+        </div>
+        <div style="position:absolute;bottom:-10px;left:-16px;background:#fff;border-radius:14px;padding:.8rem 1rem;box-shadow:0 8px 26px rgba(55,57,53,0.13);display:flex;align-items:center;gap:.6rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(150,116,98,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🐾</div>
+          <div>
+            <div style="font-size:.76rem;font-weight:700;color:var(--dark);">Certificirani salon</div>
+            <div style="font-size:.67rem;color:var(--sage);">Profesionalna njega</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ O NAMA ═══════════════════ -->
+<section id="o-nama">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="section-label">Zašto Amigo?</span>
+      <h2 class="section-title">Tvoj ljubimac, naša <em>strast.</em></h2>
+      <p class="section-sub" style="margin:0.8rem auto 0;">
+        Nismo samo salon. Mi smo tim koji razumije da tvoj pas nije "samo pas" – on je član obitelji.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="card benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <h3>Certificirani majstori</h3>
+        <p>Profesionalno obučeni groomeri s certifikatima za svaku pasminu. Rezultat koji govori sam za sebe.</p>
+      </div>
+      <div class="card benefit-card">
+        <div class="benefit-icon">🌿</div>
+        <h3>Prirodni proizvodi</h3>
+        <p>Isključivo prirodni šamponi i regeneratori, nježni za kožu i dlaku. Bez agresivnih kemikalija.</p>
+      </div>
+      <div class="card benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <h3>Bez stresa</h3>
+        <p>Mirno okruženje i nježan pristup. Čak i najanksiozniji psi kod nas ostaju opušteni.</p>
+      </div>
+      <div class="card benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Brzo zakazivanje</h3>
+        <p>Termin u roku od 24 sata. Bez čekanja, bez komplikacija – samo izvrstan rezultat.</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-blob">
+        <div class="about-blob-img blob-b">
+          <img src="images/pas4.jpeg" alt="Amigo salon"
+            onerror="this.src='https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=600&q=80'" />
+        </div>
+        <div class="about-exp">
+          <div class="num">5+</div>
+          <div class="lbl">godina iskustva<br>u groomingu</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-label">O salonu</span>
+        <h2 class="section-title" style="margin-bottom:1.2rem;">Volimo pse<br>jednako kao i vi.</h2>
+        <p class="section-sub">
+          Amigo Grooming Salon osnovan je s jednom jedinom misijom: pružiti svakom psu njegu kakvu zaslužuje, a svakom vlasniku mir uma da je njegov ljubimac u najboljim rukama.
+        </p>
+        <p class="section-sub" style="margin-top:.8rem;margin-bottom:1.8rem;">
+          Naš tim certificiranih groomera donosi strast, vještinu i pravu ljubav prema životinjama na svaki termin.
+        </p>
+        <div class="check-list">
+          <div class="check-item"><div class="check-dot"><i class="fa fa-check"></i></div><span>Certificirani groomeri</span></div>
+          <div class="check-item"><div class="check-dot"><i class="fa fa-check"></i></div><span>Prirodni preparati bez kemikalija</span></div>
+          <div class="check-item"><div class="check-dot"><i class="fa fa-check"></i></div><span>Individualni pristup za svaku pasminu</span></div>
+          <div class="check-item"><div class="check-dot"><i class="fa fa-check"></i></div><span>Termin dostupan u roku 24h</span></div>
+        </div>
+        <div class="btn-group" style="justify-content:flex-start;">
+          <button class="btn-primary" onclick="openModal()">
+            <i class="fa fa-calendar-check"></i> Rezerviraj termin
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ GALERIJA ═══════════════════ -->
+<section id="galerija" style="background:var(--bg);">
+  <div class="container">
+    <div style="margin-bottom:2.5rem;text-align:center;">
+      <span class="section-label">Galerija</span>
+      <h2 class="section-title">Amigo <em>atmosfera.</em></h2>
+      <p class="section-sub" style="margin:.7rem auto 0;">Svaki pas koji uđe – izađe kao nova zvijezda.</p>
+    </div>
+    <div class="gal-slider-wrap">
+      <div class="gal-track-outer">
+        <div class="gal-track" id="galTrack">
+          <div class="gal-slide"><img src="images/pas1.jpg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sage)'" /></div>
+          <div class="gal-slide"><img src="images/pas2.jpg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sand)'" /></div>
+          <div class="gal-slide"><img src="images/pas3.jpg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--brown)'" /></div>
+          <div class="gal-slide"><img src="images/pas4.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sage)'" /></div>
+          <div class="gal-slide"><img src="images/pas5.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sand)'" /></div>
+          <div class="gal-slide"><img src="images/pas6.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--brown)'" /></div>
+          <div class="gal-slide"><img src="images/pas7.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sage)'" /></div>
+          <div class="gal-slide"><img src="images/pas8.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--sand)'" /></div>
+          <div class="gal-slide"><img src="images/pas9.jpeg" alt="Pas u salonu" onerror="this.parentElement.style.background='var(--brown)'" /></div>
+        </div>
+      </div>
+
+      <div class="gal-nav">
+        <button class="gal-arrow" id="galPrev" onclick="galMove(-1)" aria-label="Prethodna">
+          <i class="fa fa-chevron-left"></i>
+        </button>
+        <div class="gal-dots" id="galDots"></div>
+        <button class="gal-arrow" id="galNext" onclick="galMove(1)" aria-label="Sljedeća">
+          <i class="fa fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ RECENZIJE ═══════════════════ -->
+<section id="recenzije">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-label">Što kažu vlasnici</span>
+      <h2 class="section-title">Oni to govore<br><em>bolje od nas.</em></h2>
+      <p class="section-sub" style="margin:.8rem auto 0;">Ne vjerujte samo nama — čujte što kažu obitelji koje Amigo-u povjeravaju svoje ljubimce.</p>
+
+      <div class="rev-rating-badge" style="margin-left:auto;margin-right:auto;width:fit-content;">
+        <div class="rev-rating-big">5.0</div>
+        <div>
+          <div class="rev-stars-sm">
+            <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
+            <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
+            <i class="fa-solid fa-star star"></i>
+          </div>
+          <div class="rev-g-label">50+ recenzija na Google-u</div>
+        </div>
+        <div class="rev-g-icon">
+          <div class="gi"><i class="fab fa-google" style="color:#fff;font-size:.75rem;"></i></div>
+          <span style="font-size:.8rem;font-weight:600;color:var(--dark);">Google Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-columns-wrap">
+
+      <!-- Kolumna 1 -->
+      <div class="rev-col">
+        <div class="rev-col-inner">
+          <div class="rev-card accent-sand">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Dobila sam termin zakazan jako brzo. Doso je dan, prvi put ulazim u salon — jako ljubazna gospođa s imenom Vedrana, simpatična i ljubazna ne samo prema meni nego i mom pasu. Nakon 1,5 sata, dolazim po psa — WOW, bez riječi! Kao da se samo bavi sa Foxterrier! Jedva čekam da zakažemo ponovo termin. Svaka čast, hvala vam!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">DH</div>
+              <div><div class="rev-name">Dragica Hut</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Imali smo hitni slučaj sa našim pasićem Split 🥰. I prije našeg odlaska iz Kaštela i poslije njenog radnog vremena uspjela je da nam pomogne i našeg malog pasića Split da uljepša ❤️. Hvala za sve 🙏"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sage);">MM</div>
+              <div><div class="rev-name">Mar Mar</div><div class="rev-date">prije 8 mjeseci</div></div>
+            </div>
+          </div>
+          <!-- duplikat za beskonačnu petlju -->
+          <div class="rev-card accent-sand">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Dobila sam termin zakazan jako brzo. Doso je dan, prvi put ulazim u salon — jako ljubazna gospođa s imenom Vedrana, simpatična i ljubazna ne samo prema meni nego i mom pasu. Nakon 1,5 sata, dolazim po psa — WOW, bez riječi! Kao da se samo bavi sa Foxterrier! Jedva čekam da zakažemo ponovo termin. Svaka čast, hvala vam!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">DH</div>
+              <div><div class="rev-name">Dragica Hut</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Imali smo hitni slučaj sa našim pasićem Split 🥰. I prije našeg odlaska iz Kaštela i poslije njenog radnog vremena uspjela je da nam pomogne i našeg malog pasića Split da uljepša ❤️. Hvala za sve 🙏"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sage);">MM</div>
+              <div><div class="rev-name">Mar Mar</div><div class="rev-date">prije 8 mjeseci</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolumna 2 (md+) -->
+      <div class="rev-col rev-col-2">
+        <div class="rev-col-inner s2">
+          <div class="rev-card accent-brown">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„SVE POHVALE! ❤️ Ekipa iz Amiga je odradila savršen posao! Našu smo Mapi, kujicu od 8 godina, udomili prije nešto više od 3 mjeseca. Sa tolikim strpljenjem, ljubavlju i pažnjom našu curicu po prvi put u životu napravila ljepoticom. Mapi će ode postat stalni klijent!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--brown);">JV</div>
+              <div><div class="rev-name">Josipa Vukić</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Vinka je prezadovoljna, vratila se je ponovo ali ovaj put je bija mladi momak! Svaka čast na odrađenom poslu, moja Vinka je prezadovoljna!! Vidimo se opet, veselimo se! 🥰🤗❤️😍"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">MS</div>
+              <div><div class="rev-name">Marina Strize</div><div class="rev-date">prije 11 mjeseci</div></div>
+            </div>
+          </div>
+          <!-- duplikat -->
+          <div class="rev-card accent-brown">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„SVE POHVALE! ❤️ Ekipa iz Amiga je odradila savršen posao! Našu smo Mapi, kujicu od 8 godina, udomili prije nešto više od 3 mjeseca. Sa tolikim strpljenjem, ljubavlju i pažnjom našu curicu po prvi put u životu napravila ljepoticom. Mapi će ode postat stalni klijent!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--brown);">JV</div>
+              <div><div class="rev-name">Josipa Vukić</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Vinka je prezadovoljna, vratila se je ponovo ali ovaj put je bija mladi momak! Svaka čast na odrađenom poslu, moja Vinka je prezadovoljna!! Vidimo se opet, veselimo se! 🥰🤗❤️😍"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">MS</div>
+              <div><div class="rev-name">Marina Strize</div><div class="rev-date">prije 11 mjeseci</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolumna 3 (lg+) -->
+      <div class="rev-col rev-col-3">
+        <div class="rev-col-inner s3">
+          <div class="rev-card accent-sand">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„S obzirom da je Zeusu bilo prvo šišanje, sve je prošlo glatko, bez straha. Prostor, usluga i pristup žene nas je sve oduševio, hvala još jednom ❤️"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sage);">JP</div>
+              <div><div class="rev-name">Jasminka Palada</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Dobila sam termin zakazan jako brzo. Nakon 1,5 sata, dolazim po psa — WOW, bez riječi! Kao da se samo bavi sa Foxterrijerom! Jedva čekam da zakažemo ponovo. Svaka čast, hvala vam!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">DH</div>
+              <div><div class="rev-name">Dragica Hut</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <!-- duplikat -->
+          <div class="rev-card accent-sand">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„S obzirom da je Zeusu bilo prvo šišanje, sve je prošlo glatko, bez straha. Prostor, usluga i pristup žene nas je sve oduševio, hvala još jednom ❤️"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sage);">JP</div>
+              <div><div class="rev-name">Jasminka Palada</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars-row"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+            <p class="rev-text">„Dobila sam termin zakazan jako brzo. Nakon 1,5 sata, dolazim po psa — WOW, bez riječi! Kao da se samo bavi sa Foxterrijerom! Jedva čekam da zakažemo ponovo. Svaka čast, hvala vam!"</p>
+            <div class="rev-author">
+              <div class="rev-avatar" style="background:var(--sand);">DH</div>
+              <div><div class="rev-name">Dragica Hut</div><div class="rev-date">prije godinu dana</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /rev-columns-wrap -->
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-primary" onclick="openModal()">
+        <i class="fa fa-calendar-check"></i> Rezerviraj termin
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════ CJENIK ═══════════════════ -->
+<section id="usluge" style="background:var(--bg);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="section-label">Usluge & Cjenik</span>
+      <h2 class="section-title">Transparentno. <em>Fer.</em> Kvalitetno.</h2>
+      <p class="section-sub" style="margin:.8rem auto 0;">Cijene ovise o veličini i tipu dlake. Odaberi kategoriju:</p>
+    </div>
+
+    <div class="price-tabs">
+      <button class="ptab active" id="ptab-k" onclick="switchTab('k')">🐕 Kratkodlake pasmine</button>
+      <button class="ptab"        id="ptab-d" onclick="switchTab('d')">🐩 Dugodlake pasmine</button>
+    </div>
+
+    <!-- KRATKODLAKE -->
+    <div class="price-panel show" id="pp-k">
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--sage);"><h4>Male pasmine</h4><div class="wt">do 7 kg</div></div>
+          <div class="price-row"><span class="lbl">Set (šišanje + kupanje)</span><span class="val">30 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">15 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">5 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--sand);"><h4>Srednje pasmine</h4><div class="wt">7 – 15 kg</div></div>
+          <div class="price-row"><span class="lbl">Set (šišanje + kupanje)</span><span class="val">35 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">20 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">5 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--brown);"><h4>Velike pasmine</h4><div class="wt">15 – 25 kg</div></div>
+          <div class="price-row"><span class="lbl">Set (šišanje + kupanje)</span><span class="val">40–50 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">28 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">8 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--dark);"><h4>Izvandimenzionalne</h4><div class="wt">25 kg+</div></div>
+          <div class="price-row"><span class="lbl">Set (šišanje + kupanje)</span><span class="val">55–90 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">40–50 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">8 €</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DUGODLAKE -->
+    <div class="price-panel" id="pp-d">
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--sage);"><h4>Male pasmine</h4><div class="wt">do 7 kg</div></div>
+          <div class="price-row"><span class="lbl">Set kompletan</span><span class="val">35 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">20 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">5 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--sand);"><h4>Srednje pasmine</h4><div class="wt">7 – 15 kg</div></div>
+          <div class="price-row"><span class="lbl">Set kompletan</span><span class="val">35–45 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">30 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">5 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--brown);"><h4>Velike pasmine</h4><div class="wt">15 – 35 kg</div></div>
+          <div class="price-row"><span class="lbl">Set kompletan</span><span class="val">50–100 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">45 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">8 €</span></div>
+        </div>
+        <div class="price-card">
+          <div class="price-card-hd" style="background:var(--dark);"><h4>Gigantske pasmine</h4><div class="wt">35 kg+</div></div>
+          <div class="price-row"><span class="lbl">Set kompletan</span><span class="val">100–140 €</span></div>
+          <div class="price-row"><span class="lbl">Kupanje / Feniranje</span><span class="val">60 €</span></div>
+          <div class="price-row"><span class="lbl">Nokti</span><span class="val">10 €</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-notes">
+      <p>⚠️ Kašnjenje diže cijenu za <span style="color:var(--sand);">20%</span></p>
+      <p>⚠️ Agresivni / zapušteni psi <span style="color:var(--sand);">+30%</span></p>
+      <p>💳 Plaćanje isključivo gotovinom</p>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-primary" onclick="openModal()">
+        <i class="fa fa-calendar-check"></i> Rezerviraj termin
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ KONTAKT ═══════════════════ -->
+<section id="kontakt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="section-label">Pronađi nas</span>
+      <h2 class="section-title">Uvijek smo <em>tu za tebe.</em></h2>
+    </div>
+
+    <div class="kontakt-grid">
+      <div class="info-card">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div><h4>Adresa</h4><p>Cesta Dr. Franje Tuđmana 1002<br>21216 Kaštel Stari</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div><h4>Telefon</h4><a href="tel:0915355140">091 535 5140</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <h4>Radno vrijeme</h4>
+            <p>Pon – Pet: 10:00 – 20:00<br>Subota: 09:00 – 16:00<br><span style="color:var(--brown);font-weight:600;">Nedjelja: Zatvoreno</span></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💳</div>
+          <div><h4>Napomene</h4><p>Samo gotovina · Psi dobrodošli</p></div>
+        </div>
+      </div>
+
+      <div class="kontakt-right">
+        <div class="cta-block">
+          <h3>Rezerviraj termin danas</h3>
+          <p>Termini se brzo popunjavaju. Osiguraj mjesto za svog ljubimca i daj mu njegu kakvu zaslužuje.</p>
+          <button class="btn-white" onclick="openModal()">
+            <i class="fa fa-calendar-check"></i> Rezerviraj odmah
+          </button>
+        </div>
+        <div class="social-block">
+          <span>Prati nas</span>
+          <div class="social-icons">
+            <a href="#" class="soc-btn" style="background:#25D366;"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="soc-btn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="soc-btn" style="background:#1877F2;"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🐾 <span>Amigo</span> Grooming Salon</div>
+    <ul class="footer-links">
+      <li><a href="#o-nama">O nama</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+      <li><a href="#recenzije">Recenzije</a></li>
+      <li><a href="#usluge">Cjenik</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="nav-btn" onclick="openModal()">Rezerviraj →</button>
+  </div>
+  <div class="footer-copy">
+    © 2026 Amigo Grooming Salon · Kaštel Stari ·
+    <a href="tel:0915355140">091 535 5140</a>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════ MODAL ═══════════════════ -->
+<div id="modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(55,57,53,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:1rem;">
+  <div id="mbox">
+    <div class="modal-hd">
+      <button class="modal-close" onclick="closeModal()"><i class="fa fa-times"></i></button>
+      <h3>Upit za rezervaciju</h3>
+      <p>Ispuni obrazac – kontaktirat ćemo te u roku od 24h.</p>
+    </div>
+
+    <div id="m-form" class="modal-body">
+      <div class="f-row">
+        <div class="f-group"><label>Vaše ime</label><input id="m-owner" type="text" class="f-input" placeholder="Iva Horvat" /></div>
+        <div class="f-group"><label>Telefon</label><input id="m-phone" type="tel" class="f-input" placeholder="+385 91 000 0000" /></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Ime psa</label><input id="m-dog" type="text" class="f-input" placeholder="Medo" /></div>
+        <div class="f-group"><label>Pasmina</label><input id="m-breed" type="text" class="f-input" placeholder="Pudl" /></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label>Usluga</label>
+          <select id="m-service" class="f-input">
+            <option value="">Odaberi uslugu</option>
+            <option>Set (šišanje, kupanje, nokti)</option>
+            <option>Kupanje / Feniranje</option>
+            <option>Nokti</option>
+          </select>
+        </div>
+        <div class="f-group"><label>Željeni datum</label><input id="m-date" type="date" class="f-input" /></div>
+      </div>
+      <div class="f-group" style="margin-bottom:1.4rem;">
+        <label>Napomene (nije obavezno)</label>
+        <textarea id="m-notes" class="f-input" rows="3" placeholder="Alergije, posebni zahtjevi…" style="resize:vertical;"></textarea>
+      </div>
+
+      <div class="send-opts" id="send-opts">
+        <p>Odaberi način slanja rezervacije:</p>
+        <div class="send-row">
+          <a id="wa-link" href="#" target="_blank" class="send-link s-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a id="mail-link" href="#"                class="send-link s-mail"><i class="fa fa-envelope"></i> E-mail</a>
+        </div>
+        <button class="send-back" onclick="resetMForm()">← Natrag na obrazac</button>
+      </div>
+
+      <button id="m-submit" class="btn-primary" style="width:100%;justify-content:center;" onclick="handleSubmit()">
+        Pošalji upit →
+      </button>
+    </div>
+
+    <div id="m-success">
+      <div class="tick pop">✅</div>
+      <h3>Upit poslan!</h3>
+      <p>Hvala ti! Kontaktirat ćemo te u roku od 24h kako bismo potvrdili termin za tvojeg ljubimca. 🐾</p>
+      <button class="btn-primary" onclick="closeModal()">Zatvori</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // ── NAV scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── Mobile menu ──
+  function toggleMM() {
+    const m = document.getElementById('mmenu');
+    const open = m.classList.toggle('open');
+    document.getElementById('ham-ico').className = open ? 'fa fa-times' : 'fa fa-bars';
+  }
+  function closeMM() {
+    document.getElementById('mmenu').classList.remove('open');
+    document.getElementById('ham-ico').className = 'fa fa-bars';
+  }
+
+  // ── Price tabs ──
+  function switchTab(t) {
+    ['k','d'].forEach(x => {
+      document.getElementById('pp-'+x).classList.toggle('show', x===t);
+      const btn = document.getElementById('ptab-'+x);
+      btn.classList.toggle('active', x===t);
+    });
+  }
+
+  // ── Gallery Slider ──
+  (function() {
+    const track   = document.getElementById('galTrack');
+    const dotsWrap = document.getElementById('galDots');
+    const btnPrev  = document.getElementById('galPrev');
+    const btnNext  = document.getElementById('galNext');
+    if (!track) return;
+
+    const slides = track.querySelectorAll('.gal-slide');
+    const total  = slides.length;          // 9
+    const perPage = 2;
+    const pages  = Math.ceil(total / perPage); // 5 pages (2+2+2+2+1)
+    let current  = 0;
+
+    // Build dots
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'gal-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Stranica ' + (i+1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+
+    function goTo(page) {
+      current = page;
+      // offset: each slide = 50% of track width + gap
+      // we move by perPage slides at a time
+      const slideW = slides[0].offsetWidth;
+      const gap = 16; // 1rem gap
+      const offset = current * perPage * (slideW + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      // update dots
+      dotsWrap.querySelectorAll('.gal-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === pages - 1;
+    }
+
+    window.galMove = function(dir) { goTo(Math.max(0, Math.min(pages - 1, current + dir))); };
+
+    goTo(0);
+
+    // Recalculate on resize
+    window.addEventListener('resize', () => goTo(current));
+  })();
+
+  // ── Modal ──
+  function openModal() {
+    const el = document.getElementById('modal');
+    const box = document.getElementById('mbox');
+    el.style.display = 'flex';
+    box.style.opacity = '0';
+    box.style.transform = 'scale(.88)';
+    requestAnimationFrame(() => {
+      box.style.opacity = '1';
+      box.style.transform = 'scale(1)';
+    });
+    document.body.style.overflow = 'hidden';
+    const di = document.getElementById('m-date');
+    if (di) di.min = new Date().toISOString().split('T')[0];
+  }
+
+  function closeModal() {
+    const el = document.getElementById('modal');
+    const box = document.getElementById('mbox');
+    box.style.opacity = '0';
+    box.style.transform = 'scale(.88)';
+    setTimeout(() => { el.style.display = 'none'; document.body.style.overflow = ''; }, 280);
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Form submit ──
+  function handleSubmit() {
+    const owner   = document.getElementById('m-owner').value.trim();
+    const phone   = document.getElementById('m-phone').value.trim();
+    const dog     = document.getElementById('m-dog').value.trim();
+    const service = document.getElementById('m-service').value;
+    const date    = document.getElementById('m-date').value;
+
+    if (!owner || !phone || !dog || !service || !date) {
+      const box = document.getElementById('mbox');
+      box.style.animation = 'none';
+      void box.offsetWidth;
+      box.style.animation = 'shake .4s ease';
+      return;
+    }
+
+    const breed = document.getElementById('m-breed').value;
+    const notes = document.getElementById('m-notes').value;
+
+    const msg = `🐾 *Nova rezervacija – Amigo Grooming Salon*\n\n👤 Ime: ${owner}\n📞 Telefon: ${phone}\n🐕 Pas: ${dog}${breed?' ('+breed+')':''}\n✂️ Usluga: ${service}\n📅 Datum: ${date}${notes?'\n📝 Napomena: '+notes:''}`;
+
+    document.getElementById('wa-link').href   = `https://wa.me/385915355140?text=${encodeURIComponent(msg)}`;
+    document.getElementById('mail-link').href = `mailto:vedranalitovic80@gmail.com?subject=${encodeURIComponent('Rezervacija – '+owner+' ('+dog+')')}&body=${encodeURIComponent(msg.replace(/\*/g,''))}`;
+
+    document.getElementById('m-submit').style.display = 'none';
+    document.getElementById('send-opts').style.display = 'block';
+  }
+
+  function resetMForm() {
+    document.getElementById('m-submit').style.display = '';
+    document.getElementById('send-opts').style.display = 'none';
+  }
+</script>
+</body>
+</html>
